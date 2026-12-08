@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /aciu
+
+Sitemap: https://kasneliai.lt/sitemap.xml

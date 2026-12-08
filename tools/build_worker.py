@@ -3,7 +3,7 @@ import base64, json, mimetypes, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / "dist"
 types = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp",
-         ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml"}
+         ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon"}
 files = {}
 for f in sorted(dist.rglob("*")):
     if f.is_file() and f.name != "_headers":

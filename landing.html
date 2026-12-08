@@ -1,4 +1,4 @@
-<title>Kąsneliai</title>
+<title>Kąsneliai – pirmoji lietuviška BLW programėlė</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Pirmoji lietuviška BLW programėlė: kasdienis kūdikio maitinimo planas, saugus patiekimas pagal amžių ir alergenai po vieną. Užsirašykite į laukiančiųjų sąrašą.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -679,7 +679,7 @@ footer .stripes i:nth-child(3){background:var(--c-pink)}footer .stripes i:nth-ch
     </div>
     <div class="foot" style="padding-top:18px">
       <p>Kąsneliai nepakeičia gydytojo konsultacijos. Skubiu atveju skambinkite 112. Ekranuose – pavyzdiniai duomenys.</p>
-      <p>© 2026 MB MaxHuman · <a href="/privatumas" style="color:inherit">Privatumo politika</a></p>
+      <p>© 2026 MB MaxHuman · <a href="mailto:labas@kasneliai.lt" style="color:inherit">labas@kasneliai.lt</a> · <a href="/privatumas" style="color:inherit">Privatumo politika</a><span data-cookie-settings hidden> · <a href="#" style="color:inherit" onclick="window.kasneliaiCookieSettings&&kasneliaiCookieSettings();return false">Slapukų nustatymai</a></span></p>
     </div>
   </div>
 </footer>
@@ -750,7 +750,11 @@ footer .stripes i:nth-child(3){background:var(--c-pink)}footer .stripes i:nth-ch
         ? fetch(endpoint,{method:'POST',headers:Object.assign({'Content-Type':/script\.google\.com/.test(endpoint)?'text/plain;charset=utf-8':'application/json'},window.KASNELIAI_HEADERS||{}),body:JSON.stringify(window.KASNELIAI_MAP?window.KASNELIAI_MAP(payload):payload)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return {ok:true}})}).then(function(j){if(j&&j.ok===false)throw new Error('rejected')})
         : new Promise(function(res){try{var l=JSON.parse(localStorage.getItem('kasneliai-waitlist')||'[]');l.push(payload);localStorage.setItem('kasneliai-waitlist',JSON.stringify(l));}catch(_){}setTimeout(res,350);});
       send.then(function(){
-        try{ if(window.fbq) fbq('track','Lead'); if(window.gtag) gtag('event','generate_lead'); }catch(_){}
+        if(window.KASNELIAI_THANKS_URL){
+          try{ sessionStorage.setItem('kasneliai-lead', email); }catch(_){}
+          location.href = window.KASNELIAI_THANKS_URL; return;
+        }
+        try{ if(window.kasneliaiLead) kasneliaiLead(); }catch(_){}
         var box=okBox(email); form.replaceWith(box);
       }).catch(function(){
         btn.disabled=false; btn.textContent=label;
