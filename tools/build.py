@@ -17,7 +17,7 @@ import shutil
 dist = root / "dist"
 shutil.rmtree(dist, ignore_errors=True)
 dist.mkdir()
-for name in ["index.html", "config.js"]:
+for name in ["index.html", "config.js", "privatumas.html"]:
     shutil.copy(root / name, dist / name)
 shutil.copy(root / "deploy" / "_headers", dist / "_headers")
 shutil.copytree(root / "img", dist / "img")

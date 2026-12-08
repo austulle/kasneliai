@@ -35,7 +35,8 @@ export default {
     if (url.pathname === '/api/subscribe') return request.method === 'POST' ? subscribe(request, env) : json({ ok: false }, 405);
     if (url.pathname === '/api/export') return exportCsv(url, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
-    let path = url.pathname === '/' ? '/index.html' : url.pathname;
+    let path = url.pathname === '/' ? '/index.html' : url.pathname.replace(/\/$/, '');
+    if (!FILES[path] && FILES[path + '.html']) path += '.html';
     const f = FILES[path];
     if (!f) return new Response('Puslapis nerastas', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     const isImg = path.startsWith('/img/');
